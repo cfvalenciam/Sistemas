@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué es un Sistema? — Blog de Pensamiento Sistémico</title>
+<meta name="description" content="Todo lo que existe forma parte de un sistema. Descubre qué es un sistema, su historia, tipos, principios y por qué importa comprenderlos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --ink2: #4a4640;
+    --ink3: #7a7670;
+    --paper: #faf8f4;
+    --paper2: #f0ede7;
+    --paper3: #e5e0d8;
+    --accent: #b5450a;
+    --accent2: #1e4d8c;
+    --accent3: #2d7a4f;
+    --rule: #d4cfc7;
+    --gold: #c4870a;
+  }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.04) 39px, rgba(255,255,255,0.04) 40px);
+  }
+  .masthead-label {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1rem;
+  }
+  .masthead h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    position: relative;
+    z-index: 1;
+  }
+  .masthead h1 span { color: #f0a050; }
+  .masthead-deck {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 560px;
+    margin: 1.2rem auto 0;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+  .masthead-rule {
+    width: 60px; height: 2px;
+    background: #f0a050;
+    margin: 1.5rem auto 0;
+    position: relative; z-index: 1;
+  }
+
+  .nav-tabs {
+    background: var(--ink);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-tab {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    padding: 0.75rem 1.25rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .nav-tab:hover, .nav-tab.active { color: #f0a050; border-bottom-color: #f0a050; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .section { display: none; padding: 3rem 0; }
+  .section.active { display: block; }
+
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    line-height: 1.2; margin-bottom: 1.5rem;
+  }
+  .lead {
+    font-size: 1.15rem; color: var(--ink2);
+    line-height: 1.9; max-width: 680px;
+    margin-bottom: 2rem;
+    border-left: 3px solid var(--accent);
+    padding-left: 1.25rem; font-style: italic;
+  }
+  p { margin-bottom: 1.2rem; color: var(--ink2); }
+  .dropcap::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900;
+    float: left; line-height: 0.8;
+    margin-right: 0.1em; margin-top: 0.1em;
+    color: var(--accent);
+  }
+
+  .rule-divider {
+    display: flex; align-items: center;
+    gap: 1rem; margin: 2.5rem 0;
+  }
+  .rule-divider::before, .rule-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+  .rule-divider span { color: var(--rule); font-size: 1.2rem; }
+
+  .pullquote {
+    margin: 2.5rem 0; padding: 2rem;
+    background: var(--paper2);
+    border-top: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+  }
+  .pullquote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-style: italic;
+    line-height: 1.6; color: var(--ink); margin: 0;
+  }
+  .pullquote cite {
+    display: block; margin-top: 0.75rem;
+    font-size: 0.85rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink3); font-style: normal;
+  }
+
+  .def-box {
+    background: var(--ink); color: var(--paper);
+    padding: 2.5rem; margin: 2.5rem 0; position: relative;
+  }
+  .def-box::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem; color: rgba(255,255,255,0.07);
+    position: absolute; top: -1rem; left: 1rem; line-height: 1;
+  }
+  .def-box .def-label {
+    font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: #f0a050; margin-bottom: 0.75rem;
+  }
+  .def-box .def-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; line-height: 1.7;
+    color: rgba(255,255,255,0.92);
+    position: relative; z-index: 1; margin: 0;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem; margin: 2rem 0;
+  }
+  .card {
+    background: var(--paper); border: 1px solid var(--rule);
+    padding: 1.5rem; position: relative; transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--ink);
+  }
+  .card p { font-size: 0.88rem; line-height: 1.6; margin: 0; color: var(--ink3); }
+  .card-num {
+    position: absolute; top: 1rem; right: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: var(--paper3); line-height: 1;
+  }
+
+  .anatomy-wrap {
+    margin: 2.5rem 0; background: var(--paper2);
+    border: 1px solid var(--rule); padding: 2rem;
+  }
+  .anatomy-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; margin-bottom: 1.5rem;
+    text-align: center; color: var(--ink);
+  }
+  .anatomy-diagram {
+    display: flex; align-items: center;
+    justify-content: center; flex-wrap: wrap;
+    gap: 0.25rem; margin-bottom: 1.5rem;
+  }
+  .anat-box {
+    background: var(--ink); color: var(--paper);
+    padding: 0.75rem 1rem; text-align: center; min-width: 100px;
+  }
+  .anat-box.env { background: var(--accent2); }
+  .anat-box.proc { background: var(--accent); }
+  .anat-box.feed { background: var(--accent3); }
+  .anat-box .abl { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; display: block; }
+  .anat-box .abt { font-size: 0.9rem; font-weight: 600; display: block; margin-top: 2px; }
+  .anat-arrow { color: var(--ink3); font-size: 1.5rem; padding: 0 0.25rem; }
+  .anatomy-legend {
+    display: flex; flex-wrap: wrap;
+    gap: 1rem; justify-content: center; font-size: 0.82rem;
+  }
+  .anat-leg-item { display: flex; align-items: center; gap: 0.4rem; color: var(--ink2); }
+  .anat-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  .timeline { position: relative; padding-left: 2.5rem; margin: 2rem 0; }
+  .timeline::before {
+    content: ''; position: absolute; left: 10px; top: 0; bottom: 0;
+    width: 2px; background: var(--rule);
+  }
+  .tl-item { position: relative; margin-bottom: 2rem; cursor: pointer; }
+  .tl-dot {
+    position: absolute; left: -2.5rem; top: 0.3rem;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--accent);
+    transition: background 0.2s;
+  }
+  .tl-item:hover .tl-dot { background: var(--accent); }
+  .tl-era { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; }
+  .tl-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--ink); margin-bottom: 0.3rem; }
+  .tl-body {
+    font-size: 0.88rem; color: var(--ink3); line-height: 1.6;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s; opacity: 0;
+  }
+  .tl-item.open .tl-body { max-height: 200px; opacity: 1; }
+  .tl-item.open .tl-dot { background: var(--accent); }
+
+  .tabs-wrap { border: 1px solid var(--rule); margin: 2rem 0; }
+  .tabs-header {
+    display: flex; border-bottom: 1px solid var(--rule);
+    overflow-x: auto; background: var(--paper2); flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'Source Serif 4', serif; font-size: 0.82rem;
+    padding: 0.65rem 1rem; cursor: pointer; color: var(--ink3);
+    border-bottom: 2px solid transparent; white-space: nowrap;
+    background: none; border-left: none; border-right: none; border-top: none;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--accent); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--paper); }
+  .tab-panel { display: none; padding: 1.5rem; }
+  .tab-panel.active { display: block; }
+  .ex-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+  .ex-emoji { font-size: 2.5rem; line-height: 1; flex-shrink: 0; }
+  .ex-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.25rem; }
+  .ex-tag { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent3); }
+  .ex-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem; margin-top: 1rem;
+  }
+  .ex-item { background: var(--paper2); padding: 0.75rem; border-top: 2px solid transparent; font-size: 0.84rem; }
+  .ex-item.input { border-top-color: var(--accent2); }
+  .ex-item.process { border-top-color: var(--accent); }
+  .ex-item.output { border-top-color: var(--accent3); }
+  .ex-item.feedback { border-top-color: var(--gold); }
+  .ex-item-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.3rem; }
+  .ex-item-val { font-weight: 600; color: var(--ink); font-size: 0.88rem; }
+
+  .principle-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; margin: 2rem 0;
+  }
+  .principle-item { border-left: 3px solid var(--accent); padding-left: 1rem; }
+  .principle-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--paper3); line-height: 1; margin-bottom: 0.25rem; }
+  .principle-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--ink); margin-bottom: 0.4rem; }
+  .principle-desc { font-size: 0.85rem; color: var(--ink3); line-height: 1.6; margin: 0; }
+
+  .tax-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 2rem 0;
+  }
+  .tax-cell { background: var(--paper); padding: 1.25rem; transition: background 0.2s; }
+  .tax-cell:hover { background: var(--paper2); }
+  .tax-cat { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .tax-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 0.4rem; color: var(--ink); }
+  .tax-examples { font-size: 0.8rem; color: var(--ink3); line-height: 1.5; }
+
+  .importance-list { margin: 1.5rem 0; list-style: none; }
+  .importance-list li {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 0; border-bottom: 1px solid var(--rule);
+  }
+  .importance-list li:last-child { border-bottom: none; }
+  .imp-icon {
+    width: 36px; height: 36px; background: var(--accent); color: var(--paper);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0; margin-top: 2px;
+  }
+  .imp-title { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.25rem; color: var(--ink); }
+  .imp-desc { font-size: 0.88rem; color: var(--ink3); margin: 0; line-height: 1.6; }
+
+  .blog-footer {
+    background: var(--ink); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 2rem;
+    font-size: 0.82rem; letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    .anatomy-diagram { gap: 0.15rem; }
+    .anat-box { min-width: 70px; padding: 0.5rem 0.5rem; }
+    .anat-box .abt { font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <p class="masthead-label">Fundamentos del Pensamiento Sistémico</p>
+  <h1>¿Qué es un <span>Sistema?</span></h1>
+  <p class="masthead-deck">Todo lo que existe forma parte de uno. Todo lo que funciona, es uno. Descubre la idea que organiza el universo.</p>
+  <div class="masthead-rule"></div>
+</div>
+
+<nav class="nav-tabs">
+  <div class="nav-tab active" onclick="showSection('definicion', this)">Definición</div>
+  <div class="nav-tab" onclick="showSection('historia', this)">Historia</div>
+  <div class="nav-tab" onclick="showSection('ejemplos', this)">Ejemplos</div>
+  <div class="nav-tab" onclick="showSection('principios', this)">Principios</div>
+  <div class="nav-tab" onclick="showSection('tipos', this)">Tipos</div>
+  <div class="nav-tab" onclick="showSection('importancia', this)">Importancia</div>
+</nav>
+
+<!-- SECCIÓN 1: DEFINICIÓN -->
+<section class="section active" id="sec-definicion">
+  <div class="container">
+    <p class="section-eyebrow">I — Fundamentos</p>
+    <h2 class="section-title">La Definición de Sistema</h2>
+    <p class="lead">Un sistema no es un artefacto tecnológico. Es una forma de ver el mundo: un conjunto de elementos que se relacionan entre sí para lograr un propósito común.</p>
+    <p class="dropcap">La palabra <em>sistema</em> viene del griego <strong>σύστημα</strong> (<em>sýstema</em>), que significa "conjunto organizado". En su raíz más profunda, un sistema es simplemente <strong>un grupo de partes que trabajan juntas como un todo coherente</strong>. Eso es todo. Y al mismo tiempo, eso lo es todo.</p>
+    <p>Cuando escuchas la palabra "sistema", quizás piensas en computadoras, en software, en servidores. Pero el sol y sus planetas forman un sistema. Tu cuerpo es un sistema. Una familia es un sistema. Un idioma es un sistema. Un ecosistema de selva tropical es uno de los sistemas más complejos que existen en la naturaleza.</p>
+    <div class="def-box">
+      <p class="def-label">Definición formal</p>
+      <p class="def-text">Un sistema es un conjunto de elementos interrelacionados o interdependientes que forman un todo unificado, actuando en un entorno y orientados hacia un objetivo o función común.</p>
+    </div>
+    <div class="rule-divider"><span>✦</span></div>
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1rem;">Los cuatro elementos esenciales</h3>
+    <div class="anatomy-wrap">
+      <p class="anatomy-title">Anatomía de cualquier sistema</p>
+      <div class="anatomy-diagram">
+        <div class="anat-box env"><span class="abl">Entorno</span><span class="abt">Contexto</span></div>
+        <div class="anat-arrow">→</div>
+        <div class="anat-box" style="background:#2a2520"><span class="abl">Entrada</span><span class="abt">Input</span></div>
+        <div class="anat-arrow">→</div>
+        <div class="anat-box proc"><span class="abl">Proceso</span><span class="abt">Transformación</span></div>
+        <div class="anat-arrow">→</div>
+        <div class="anat-box" style="background:#2a2520"><span class="abl">Salida</span><span class="abt">Output</span></div>
+        <div class="anat-arrow">→</div>
+        <div class="anat-box feed"><span class="abl">Retroalim.</span><span class="abt">Feedback</span></div>
+        <div class="anat-arrow">↺</div>
+      </div>
+      <div class="anatomy-legend">
+        <div class="anat-leg-item"><div class="anat-dot" style="background:var(--accent2)"></div>Entorno: el contexto donde existe el sistema</div>
+        <div class="anat-leg-item"><div class="anat-dot" style="background:#555"></div>Entradas / Salidas: lo que entra y produce</div>
+        <div class="anat-leg-item"><div class="anat-dot" style="background:var(--accent)"></div>Proceso: la transformación central</div>
+        <div class="anat-leg-item"><div class="anat-dot" style="background:var(--accent3)"></div>Retroalimentación: la información que regula</div>
+      </div>
+    </div>
+    <div class="card-grid">
+      <div class="card"><div class="card-num">1</div><h3>Elementos o componentes</h3><p>Las partes que conforman el sistema. Pueden ser físicas, abstractas, biológicas o sociales. Sin partes, no hay sistema.</p></div>
+      <div class="card"><div class="card-num">2</div><h3>Interrelaciones</h3><p>Los vínculos y flujos entre los elementos. Son las reglas que dictan cómo se comunican, afectan y dependen unos de otros.</p></div>
+      <div class="card"><div class="card-num">3</div><h3>Función o propósito</h3><p>El "para qué" del sistema. Todo sistema tiene un comportamiento que lo caracteriza. A veces explícito; otras, emergente.</p></div>
+      <div class="card"><div class="card-num">4</div><h3>Límite o frontera</h3><p>Lo que define dónde termina el sistema y dónde empieza su entorno. Puede ser físico, conceptual o funcional.</p></div>
+    </div>
+    <div class="pullquote">
+      <p>"El todo es más que la suma de sus partes. Eso es lo que distingue a un sistema de una simple colección de objetos."</p>
+      <cite>— Basado en Aristóteles &amp; Donella Meadows, <em>Thinking in Systems</em></cite>
+    </div>
+    <p>La clave filosófica de un sistema es la <strong>emergencia</strong>: propiedades que ninguna parte posee por sí sola, pero que aparecen cuando las partes se organizan juntas. El agua moja, aunque ni el hidrógeno ni el oxígeno por separado lo hagan. La conciencia existe en el cerebro, aunque ninguna neurona individual sea consciente.</p>
+  </div>
+</section>
+
+<!-- SECCIÓN 2: HISTORIA -->
+<section class="section" id="sec-historia">
+  <div class="container">
+    <p class="section-eyebrow">II — Línea del Tiempo</p>
+    <h2 class="section-title">La Historia del Pensamiento Sistémico</h2>
+    <p class="lead">Los sistemas no son un invento moderno. Son tan antiguos como la vida misma. La humanidad ha pensado en términos de sistemas mucho antes de tener un nombre para ello.</p>
+    <p style="font-size:0.85rem; color:var(--ink3); margin-bottom:1.5rem;">Toca cada entrada para leer más →</p>
+    <div class="timeline">
+      <div class="tl-item" onclick="toggleTL(this)"><div class="tl-dot"></div><p class="tl-era">~3500 a.C. — Mesopotamia</p><p class="tl-title">Los primeros sistemas de irrigación</p><div class="tl-body">Las civilizaciones sumerias diseñaron redes de canales, compuertas y depósitos para controlar el agua del Tigris y el Éufrates. Era un sistema hidráulico complejo con entradas (lluvia, ríos), procesos (distribución) y retroalimentación (ajuste estacional). Sin saberlo, estaban aplicando ingeniería de sistemas.</div></div>
+      <div class="tl-item" onclick="toggleTL(this)"><div class="tl-dot"></div><p class="tl-era">~400 a.C. — Grecia Antigua</p><p class="tl-title">Aristóteles y el concepto de "todo"</p><div class="tl-body">Aristóteles escribió que "el todo es más que la suma de sus partes", sentando la primera base filosófica del pensamiento sistémico. Su biología también describía el cuerpo humano como un sistema organizado con función propia.</div></div>
+      <div class="tl-item" onclick="toggleTL(this)"><div class="tl-dot"></div><p class="tl-era">Siglo XIII — China Imperial</p><p class="tl-title">Sistemas burocráticos de gobernanza</p><div class="tl-body">El sistema imperial chino organizaba millones de personas a través de estructuras jerárquicas con retroalimentación (exámenes imperiales, censos, reportes locales). Era un sistema social de control y administración de altísima complejidad.</div></div>
+      <div class="tl-item" onclick="toggleTL(this)"><div class="tl-dot"></div><p class="tl-era">1628 — Europa</p><p class="tl-title">Harvey describe el sistema circulatorio</p><div class="tl-body">William Harvey demostró que la sangre circula en un sistema cerrado impulsado por el corazón. Fue uno de los primeros modelos científicos explícitamente sistémicos del cuerpo humano, con flujo, retroalimentación y propósito.</div></div>
+      <div class="tl-item" onclick="toggleTL(this)"><div class="tl-dot"></div><p class="tl-era">1687 — Newton</p><p class="tl-title">El sistema solar como modelo mecánico</p><div class="tl-body">Isaac Newton formalizó el sistema solar como un sistema mecánico de fuerzas predecibles. Sus leyes permitían calcular el comportamiento completo del sistema a partir de sus partes. Inauguró el enfoque "analítico" de los sistemas.</div></div>
+      <div class="tl-item" onclick="toggleTL(this)"><div class="tl-dot"></div><p class="tl-era">1776 — Adam Smith</p><p class="tl-title">El sistema económico de mercado</p><div class="tl-body">En La Riqueza de las Naciones, Smith describió la economía como un sistema autorregulado donde la "mano invisible" ajusta precios y producción a través del mercado, sin necesidad de control central.</div></div>
+      <div class="tl-item" onclick="toggleTL(this)"><div class="tl-dot"></div><p class="tl-era">1859 — Darwin</p><p class="tl-title">El ecosistema evolutivo</p><div class="tl-body">Darwin presentó la biosfera como un sistema de retroalimentación en que la variación, la selección y la herencia generan evolución. Los ecosistemas depredador-presa, las cadenas alimentarias y la biodiversidad son expresiones de sistemas vivos complejos.</div></div>
+      <div class="tl-item" onclick="toggleTL(this)"><div class="tl-dot"></div><p class="tl-era">1948 — Wiener & Von Bertalanffy</p><p class="tl-title">Nace la Teoría General de Sistemas</p><div class="tl-body">Ludwig von Bertalanffy publicó su Teoría General de Sistemas (TGS), formalizando conceptos como apertura, equilibrio, equifinalidad y entropía. Norbert Wiener, paralelamente, fundaba la Cibernética: el estudio del control y comunicación en sistemas. Es el momento en que "sistema" se convierte en ciencia formal.</div></div>
+      <div class="tl-item" onclick="toggleTL(this)"><div class="tl-dot"></div><p class="tl-era">1960s–1980s</p><p class="tl-title">Sistemas en computación y gestión</p><div class="tl-body">Los sistemas de información, los sistemas operativos y la ingeniería de software adoptaron el vocabulario sistémico. Las empresas comenzaron a aplicar análisis de sistemas a la gestión. El término empezó a asociarse fuertemente con la tecnología.</div></div>
+      <div class="tl-item" onclick="toggleTL(this)"><div class="tl-dot"></div><p class="tl-era">1999–Presente</p><p class="tl-title">Complejidad, redes y sistemas adaptativos</p><div class="tl-body">El Instituto Santa Fe y otros centros de investigación formalizaron los Sistemas Adaptativos Complejos (SAC): sistemas que aprenden, se autoorganizan y emergen propiedades nuevas. Internet, el clima, los mercados financieros y el cerebro son ejemplos paradigmáticos.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 3: EJEMPLOS -->
+<section class="section" id="sec-ejemplos">
+  <div class="container">
+    <p class="section-eyebrow">III — Todo es un Sistema</p>
+    <h2 class="section-title">Sistemas en Todos los Ámbitos</h2>
+    <p class="lead">Desde tu cuerpo hasta el universo, pasando por una receta de cocina o una canción: todo puede analizarse como un sistema.</p>
+    <div class="tabs-wrap">
+      <div class="tabs-header">
+        <button class="tab-btn active" onclick="showTab('biologico', this)">🧬 Biológico</button>
+        <button class="tab-btn" onclick="showTab('social', this)">👥 Social</button>
+        <button class="tab-btn" onclick="showTab('ecologico', this)">🌿 Ecológico</button>
+        <button class="tab-btn" onclick="showTab('economico', this)">💰 Económico</button>
+        <button class="tab-btn" onclick="showTab('tecnologico', this)">💻 Tecnológico</button>
+        <button class="tab-btn" onclick="showTab('cultural', this)">🎭 Cultural</button>
+      </div>
+      <div class="tab-panel active" id="tab-biologico">
+        <div class="ex-header"><div class="ex-emoji">🫀</div><div><p class="ex-tag">Sistema Biológico</p><p class="ex-title">El Sistema Cardiovascular Humano</p></div></div>
+        <p style="font-size:0.9rem;color:var(--ink2);margin-bottom:1rem;">Tu corazón bombea ~5 litros de sangre por minuto, ajustando su ritmo según las necesidades del cuerpo.</p>
+        <div class="ex-grid">
+          <div class="ex-item input"><p class="ex-item-label">Entrada</p><p class="ex-item-val">Oxígeno, nutrientes, señales nerviosas</p></div>
+          <div class="ex-item process"><p class="ex-item-label">Proceso</p><p class="ex-item-val">Bombeo cardíaco, circulación, intercambio gaseoso</p></div>
+          <div class="ex-item output"><p class="ex-item-label">Salida</p><p class="ex-item-val">Tejidos oxigenados, CO₂ exhalado</p></div>
+          <div class="ex-item feedback"><p class="ex-item-label">Retroalimentación</p><p class="ex-item-val">Nivel de O₂ regula frecuencia cardíaca</p></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-social">
+        <div class="ex-header"><div class="ex-emoji">🏫</div><div><p class="ex-tag">Sistema Social</p><p class="ex-title">Una Escuela o Universidad</p></div></div>
+        <p style="font-size:0.9rem;color:var(--ink2);margin-bottom:1rem;">Una institución educativa es un sistema social con roles definidos y un propósito: generar aprendizaje.</p>
+        <div class="ex-grid">
+          <div class="ex-item input"><p class="ex-item-label">Entrada</p><p class="ex-item-val">Estudiantes, profesores, presupuesto, currícula</p></div>
+          <div class="ex-item process"><p class="ex-item-label">Proceso</p><p class="ex-item-val">Enseñanza, evaluación, interacción social</p></div>
+          <div class="ex-item output"><p class="ex-item-label">Salida</p><p class="ex-item-val">Graduados, conocimiento, investigación</p></div>
+          <div class="ex-item feedback"><p class="ex-item-label">Retroalimentación</p><p class="ex-item-val">Resultados académicos ajustan métodos y políticas</p></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-ecologico">
+        <div class="ex-header"><div class="ex-emoji">🌊</div><div><p class="ex-tag">Sistema Ecológico</p><p class="ex-title">Un Arrecife de Coral</p></div></div>
+        <p style="font-size:0.9rem;color:var(--ink2);margin-bottom:1rem;">El arrecife es uno de los ecosistemas más biodiversos del planeta, con miles de especies interactuando.</p>
+        <div class="ex-grid">
+          <div class="ex-item input"><p class="ex-item-label">Entrada</p><p class="ex-item-val">Luz solar, nutrientes, CO₂, corrientes</p></div>
+          <div class="ex-item process"><p class="ex-item-label">Proceso</p><p class="ex-item-val">Fotosíntesis, depredación, ciclos de calcio</p></div>
+          <div class="ex-item output"><p class="ex-item-label">Salida</p><p class="ex-item-val">Oxígeno, biomasa, hábitat, biodiversidad</p></div>
+          <div class="ex-item feedback"><p class="ex-item-label">Retroalimentación</p><p class="ex-item-val">Temperatura del agua regula salud del coral</p></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-economico">
+        <div class="ex-header"><div class="ex-emoji">🏪</div><div><p class="ex-tag">Sistema Económico</p><p class="ex-title">Un Mercado Local de Alimentos</p></div></div>
+        <p style="font-size:0.9rem;color:var(--ink2);margin-bottom:1rem;">Incluso un mercado de barrio es un sistema económico en equilibrio dinámico.</p>
+        <div class="ex-grid">
+          <div class="ex-item input"><p class="ex-item-label">Entrada</p><p class="ex-item-val">Productos, vendedores, compradores, dinero</p></div>
+          <div class="ex-item process"><p class="ex-item-label">Proceso</p><p class="ex-item-val">Negociación, intercambio, fijación de precios</p></div>
+          <div class="ex-item output"><p class="ex-item-label">Salida</p><p class="ex-item-val">Transacciones, satisfacción, ingresos</p></div>
+          <div class="ex-item feedback"><p class="ex-item-label">Retroalimentación</p><p class="ex-item-val">Precios altos reducen demanda; escasez sube precio</p></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-tecnologico">
+        <div class="ex-header"><div class="ex-emoji">📱</div><div><p class="ex-tag">Sistema Tecnológico</p><p class="ex-title">Una Aplicación Móvil</p></div></div>
+        <p style="font-size:0.9rem;color:var(--ink2);margin-bottom:1rem;">Una app es un sistema digital con componentes de hardware, software, datos y usuarios.</p>
+        <div class="ex-grid">
+          <div class="ex-item input"><p class="ex-item-label">Entrada</p><p class="ex-item-val">Datos del usuario, conexión, permisos</p></div>
+          <div class="ex-item process"><p class="ex-item-label">Proceso</p><p class="ex-item-val">Algoritmos, lógica de negocio, base de datos</p></div>
+          <div class="ex-item output"><p class="ex-item-label">Salida</p><p class="ex-item-val">Interfaz, notificaciones, servicios</p></div>
+          <div class="ex-item feedback"><p class="ex-item-label">Retroalimentación</p><p class="ex-item-val">Métricas de uso mejoran el producto</p></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-cultural">
+        <div class="ex-header"><div class="ex-emoji">🎵</div><div><p class="ex-tag">Sistema Cultural</p><p class="ex-title">Un Idioma o Lenguaje</p></div></div>
+        <p style="font-size:0.9rem;color:var(--ink2);margin-bottom:1rem;">Un idioma es un sistema simbólico con reglas, elementos y propósito. Evoluciona a través del uso.</p>
+        <div class="ex-grid">
+          <div class="ex-item input"><p class="ex-item-label">Entrada</p><p class="ex-item-val">Pensamiento, intención comunicativa</p></div>
+          <div class="ex-item process"><p class="ex-item-label">Proceso</p><p class="ex-item-val">Codificación lingüística, gramática, entonación</p></div>
+          <div class="ex-item output"><p class="ex-item-label">Salida</p><p class="ex-item-val">Mensaje, significado, comprensión</p></div>
+          <div class="ex-item feedback"><p class="ex-item-label">Retroalimentación</p><p class="ex-item-val">La respuesta del oyente ajusta futuros mensajes</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 4: PRINCIPIOS -->
+<section class="section" id="sec-principios">
+  <div class="container">
+    <p class="section-eyebrow">IV — Leyes universales</p>
+    <h2 class="section-title">Principios Fundamentales de los Sistemas</h2>
+    <p class="lead">Más allá del tipo de sistema, ciertos principios aplican siempre. Comprenderlos es comprender cómo funciona el mundo.</p>
+    <div class="principle-grid">
+      <div class="principle-item"><p class="principle-num">01</p><p class="principle-name">Emergencia</p><p class="principle-desc">El todo tiene propiedades que sus partes por separado no poseen. La conciencia emerge de neuronas; la vida emerge de moléculas; el mercado emerge de transacciones.</p></div>
+      <div class="principle-item"><p class="principle-num">02</p><p class="principle-name">Retroalimentación</p><p class="principle-desc">Los outputs de un sistema regresan como inputs. La retroalimentación puede ser negativa (estabilizadora) o positiva (amplificadora). Regula el comportamiento del sistema en el tiempo.</p></div>
+      <div class="principle-item"><p class="principle-num">03</p><p class="principle-name">Interconexión</p><p class="principle-desc">Todo está conectado con todo dentro del sistema. Cambiar un elemento repercute en otros. No hay acción aislada: cada perturbación se propaga.</p></div>
+      <div class="principle-item"><p class="principle-num">04</p><p class="principle-name">Equifinalidad</p><p class="principle-desc">Se puede llegar al mismo resultado por distintos caminos. Un sistema abierto puede alcanzar su estado final desde diferentes condiciones iniciales y por múltiples rutas.</p></div>
+      <div class="principle-item"><p class="principle-num">05</p><p class="principle-name">Entropía</p><p class="principle-desc">Todo sistema tiende al desorden si no recibe energía o información del exterior. Los sistemas cerrados se deterioran; los abiertos se mantienen o crecen.</p></div>
+      <div class="principle-item"><p class="principle-num">06</p><p class="principle-name">Homeostasis</p><p class="principle-desc">Los sistemas buscan el equilibrio dinámico. Cuando son perturbados, activan mecanismos para regresar a su estado estable. Tu temperatura corporal es un ejemplo perfecto.</p></div>
+      <div class="principle-item"><p class="principle-num">07</p><p class="principle-name">Jerarquía</p><p class="principle-desc">Los sistemas se organizan en niveles. Un sistema puede ser parte de un sistema mayor (supersistema) y contener sistemas menores (subsistemas).</p></div>
+      <div class="principle-item"><p class="principle-num">08</p><p class="principle-name">Sinergia</p><p class="principle-desc">La cooperación entre partes produce resultados superiores a lo que cada parte podría lograr sola. Dos personas colaborando producen más que la suma de sus trabajos individuales.</p></div>
+    </div>
+    <div class="pullquote">
+      <p>"No puedes entender un sistema viendo solo sus partes. Tienes que ver las relaciones entre ellas, y el patrón que emerge."</p>
+      <cite>— Donella Meadows, pensadora de sistemas</cite>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 5: TIPOS -->
+<section class="section" id="sec-tipos">
+  <div class="container">
+    <p class="section-eyebrow">V — Taxonomía</p>
+    <h2 class="section-title">Tipos de Sistemas</h2>
+    <p class="lead">Los sistemas se clasifican según su relación con el entorno, su naturaleza, su comportamiento y su origen.</p>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin:2rem 0 0.5rem;">Por su relación con el entorno</h3>
+    <div class="tax-grid">
+      <div class="tax-cell"><p class="tax-cat">Tipo 1</p><p class="tax-name">Sistema Abierto</p><p class="tax-examples">Intercambia materia, energía e información con su entorno. Ejemplos: organismos vivos, empresas, ecosistemas, ciudades.</p></div>
+      <div class="tax-cell"><p class="tax-cat">Tipo 2</p><p class="tax-name">Sistema Cerrado</p><p class="tax-examples">Intercambia solo energía, no materia, con su entorno. Ejemplo teórico; en la práctica casi no existen sistemas completamente cerrados.</p></div>
+      <div class="tax-cell"><p class="tax-cat">Tipo 3</p><p class="tax-name">Sistema Aislado</p><p class="tax-examples">No intercambia nada con su entorno. Solo existe como modelo teórico en termodinámica.</p></div>
+    </div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin:2rem 0 0.5rem;">Por su naturaleza y origen</h3>
+    <div class="tax-grid">
+      <div class="tax-cell"><p class="tax-cat">Origen</p><p class="tax-name">Naturales</p><p class="tax-examples">Sistema solar, ecosistemas, clima, cuerpo humano, ciclo del agua, cadenas alimentarias.</p></div>
+      <div class="tax-cell"><p class="tax-cat">Origen</p><p class="tax-name">Artificiales</p><p class="tax-examples">Computadoras, edificios, redes de transporte, sistemas de telecomunicaciones, industrias.</p></div>
+      <div class="tax-cell"><p class="tax-cat">Origen</p><p class="tax-name">Sociales</p><p class="tax-examples">Familias, gobiernos, economías, religiones, culturas, sistemas legales, idiomas.</p></div>
+      <div class="tax-cell"><p class="tax-cat">Origen</p><p class="tax-name">Mixtos</p><p class="tax-examples">Agricultura, ciudades, Internet, sistemas de salud, sistemas educativos.</p></div>
+    </div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin:2rem 0 0.5rem;">Por su complejidad</h3>
+    <div class="tax-grid">
+      <div class="tax-cell"><p class="tax-cat">Complejidad</p><p class="tax-name">Simples o Lineales</p><p class="tax-examples">Comportamiento predecible, pocas partes interactuando. Un termostato, un circuito eléctrico básico, una palanca.</p></div>
+      <div class="tax-cell"><p class="tax-cat">Complejidad</p><p class="tax-name">Complejos</p><p class="tax-examples">Muchas partes con interacciones no lineales. Clima, mercados financieros, cerebro humano, tráfico urbano.</p></div>
+      <div class="tax-cell"><p class="tax-cat">Complejidad</p><p class="tax-name">Adaptativos</p><p class="tax-examples">Aprenden y cambian en respuesta al entorno. Sistemas inmunológicos, colonias de hormigas, inteligencia artificial.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN 6: IMPORTANCIA -->
+<section class="section" id="sec-importancia">
+  <div class="container">
+    <p class="section-eyebrow">VI — ¿Por qué importa?</p>
+    <h2 class="section-title">La Importancia de Pensar en Sistemas</h2>
+    <p class="lead">Entender los sistemas no es solo un ejercicio académico. Es una habilidad práctica que cambia cómo tomamos decisiones, cómo resolvemos problemas y cómo entendemos el mundo.</p>
+    <ul class="importance-list">
+      <li><div class="imp-icon">🎯</div><div><p class="imp-title">Resolver problemas complejos</p><p class="imp-desc">Los grandes desafíos del mundo (cambio climático, pobreza, enfermedades, crisis económicas) son problemas sistémicos. Solo pueden resolverse con pensamiento sistémico.</p></div></li>
+      <li><div class="imp-icon">🔍</div><div><p class="imp-title">Ver las causas, no solo los síntomas</p><p class="imp-desc">El pensamiento sistémico nos enseña que los síntomas visibles son resultado de estructuras profundas. Atacar síntomas sin entender el sistema solo genera soluciones temporales.</p></div></li>
+      <li><div class="imp-icon">⚙️</div><div><p class="imp-title">Diseñar mejores sistemas</p><p class="imp-desc">Desde aplicaciones de software hasta políticas públicas, entender los principios sistémicos permite diseñar intervenciones más efectivas, resilientes y sostenibles.</p></div></li>
+      <li><div class="imp-icon">🤝</div><div><p class="imp-title">Comprender la interdependencia</p><p class="imp-desc">En un mundo globalizado, todo está conectado. Las decisiones locales impactan sistemas globales.</p></div></li>
+      <li><div class="imp-icon">🌱</div><div><p class="imp-title">Sostenibilidad y resiliencia</p><p class="imp-desc">Pensar en sistemas permite construir organizaciones y comunidades más resilientes: capaces de adaptarse a perturbaciones sin colapsar.</p></div></li>
+      <li><div class="imp-icon">💡</div><div><p class="imp-title">Innovación y creatividad</p><p class="imp-desc">Las ideas más revolucionarias surgen al reconfigurar sistemas existentes o al crear sistemas nuevos. Entender los límites y relaciones es el primer paso para transformar.</p></div></li>
+    </ul>
+    <div class="def-box">
+      <p class="def-label">Reflexión final</p>
+      <p class="def-text">Todo lo que eres, todo lo que usas, todo lo que te rodea es parte de un sistema. Aprender a verlos no cambia el mundo — cambia cómo lo habitamos, lo entendemos y lo transformamos.</p>
+    </div>
+  </div>
+</section>
+
+<div class="blog-footer">
+  Fundamentos del Pensamiento Sistémico &nbsp;·&nbsp; Blog educativo &nbsp;·&nbsp; Todo es un sistema
+</div>
+
+<script>
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showTab(id, el) {
+  const wrap = el.closest('.tabs-wrap');
+  wrap.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  wrap.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  wrap.querySelector('#tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
+function toggleTL(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.tl-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+</script>
+</body>
+</html>
